@@ -57,7 +57,9 @@
             "type": 1,
             "components": [
               { "type": 2, "style": 5, "label": "Roblox", "url": "https://roblox.com/users/4546608332/profile" },
-              { "type": 2, "style": 5, "label": "Discord", "url": "https://discord.com/channels/@me/1411789389163401277" }
+              { "type": 2, "style": 5, "label": "Discord", "url": "https://discord.com/channels/@me/1411789389163401277" },
+              { "type": 2, "style": 5, "label": "Steam", "url": "https://steamcommunity.com/profiles/76561198684688657" },
+              { "type": 2, "style": 5, "label": "Xbox", "url": "https://www.xbox.com/en-US/play/user/Lavin%20Sai%20P" }
             ]
           }
         ]
@@ -300,6 +302,12 @@
                 </a>
                 <a href="https://discord.com/channels/@me/1411789389163401277" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition-colors p-2" title="Discord">
                     <i class="fab fa-discord"></i>
+                </a>
+                <a href="https://steamcommunity.com/profiles/76561198684688657" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors p-2" title="Steam">
+                    <i class="fab fa-steam"></i>
+                </a>
+                <a href="https://www.xbox.com/en-US/play/user/Lavin%20Sai%20P" target="_blank" rel="noopener noreferrer" class="hover:text-green-500 transition-colors p-2" title="Xbox">
+                    <i class="fab fa-xbox"></i>
                 </a>
             </div>
         </div>
@@ -615,6 +623,33 @@
                         <p class="text-gray-400 text-sm font-mono-custom">lav1nrules</p>
                     </div>
                 </a>
+
+                <!-- Steam -->
+                <a href="https://steamcommunity.com/profiles/76561198684688657" target="_blank" rel="noopener noreferrer" class="glass-panel p-6 rounded-2xl flex items-center space-x-4 hover:border-sky-400/50 transition-all group">
+                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl group-hover:bg-sky-500 group-hover:text-white transition-all"><i class="fab fa-steam"></i></div>
+                    <div class="text-left">
+                        <h4 class="text-white font-bold text-lg group-hover:text-sky-300 transition-colors">Steam</h4>
+                        <p class="text-gray-400 text-sm font-mono-custom">Lav1n</p>
+                    </div>
+                </a>
+
+                <!-- Xbox -->
+                <a href="https://www.xbox.com/en-US/play/user/Lavin%20Sai%20P" target="_blank" rel="noopener noreferrer" class="glass-panel p-6 rounded-2xl flex items-center space-x-4 hover:border-green-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-xl bg-green-500/10 text-green-500 flex items-center justify-center text-2xl group-hover:bg-green-600 group-hover:text-white transition-all"><i class="fab fa-xbox"></i></div>
+                    <div class="text-left">
+                        <h4 class="text-white font-bold text-lg group-hover:text-green-400 transition-colors">Xbox</h4>
+                        <p class="text-gray-400 text-sm font-mono-custom">Lavin Sai P</p>
+                    </div>
+                </a>
+
+                <!-- Epic Games (username only) -->
+                <div class="glass-panel p-6 rounded-2xl flex items-center space-x-4">
+                    <div class="w-14 h-14 rounded-xl bg-white/10 text-gray-200 flex items-center justify-center text-2xl"><i class="fab fa-epic-games"></i></div>
+                    <div class="text-left">
+                        <h4 class="text-white font-bold text-lg">Epic Games</h4>
+                        <p class="text-gray-400 text-sm font-mono-custom">Lav1nOff1c1al</p>
+                    </div>
+                </div>
 
             </div>
         </div>
@@ -12243,7 +12278,7 @@ const StarBorder = ({
     source.src = logoUrl + (logoUrl.includes('?') ? '&' : '?') + 'sticker=1';
   }
 
-  // 6) Socials -> OptionWheel with icons (can sit on the left or the right)
+  // 6) Socials -> OptionWheel with icons
   const socialsGrid = document.querySelector('#socials .grid');
   if (socialsGrid) {
     const PLATFORMS = [
@@ -12253,7 +12288,10 @@ const StarBorder = ({
       { name: 'X (Twitter)', handle: '@Lav1nRules', url: 'https://x.com/@Lav1nRules', icon: 'fab fa-x-twitter', color: '#ffffff' },
       { name: 'Roblox', handle: 'ID: 4546608332', url: 'https://roblox.com/users/4546608332/profile', icon: '', color: '#f87171' },
       { name: 'SoundCloud', handle: 'lav1nrulez', url: 'https://soundcloud.com/lav1nrulez', icon: 'fab fa-soundcloud', color: '#fb923c' },
-      { name: 'Discord', handle: 'lav1nrules', url: 'https://discord.com/channels/@me/1411789389163401277', icon: 'fab fa-discord', color: '#818cf8' }
+      { name: 'Discord', handle: 'lav1nrules', url: 'https://discord.com/channels/@me/1411789389163401277', icon: 'fab fa-discord', color: '#818cf8' },
+      { name: 'Steam', handle: 'Lav1n', url: 'https://steamcommunity.com/profiles/76561198684688657', icon: 'fab fa-steam', color: '#66c0f4' },
+      { name: 'Xbox', handle: 'Lavin Sai P', url: 'https://www.xbox.com/en-US/play/user/Lavin%20Sai%20P', icon: 'fab fa-xbox', color: '#52b043' },
+      { name: 'Epic Games', handle: 'Lav1nOff1c1al', url: '', icon: 'fab fa-epic-games', color: '#e5e7eb' }
     ];
     const ROBLOX_PATH = 'M5.165 0L0 18.835L18.835 24L24 5.165L5.165 0ZM14.35 14.35L8.525 15.65L9.825 9.825L15.65 8.525L14.35 14.35Z';
     const iconFor = (p) =>
@@ -12261,7 +12299,6 @@ const StarBorder = ({
         ? h('i', { className: p.icon, 'aria-hidden': 'true' })
         : h('svg', { viewBox: '0 0 24 24', width: '1em', height: '1em', fill: 'currentColor', 'aria-hidden': 'true', style: { verticalAlign: '-0.1em' } },
             h('path', { d: ROBLOX_PATH }));
-    // built once so the wheel doesn't re-layout on every render
     const WHEEL_ITEMS = PLATFORMS.map((p) =>
       h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '0.5em' } },
         h('span', { style: { display: 'inline-block', width: '1.1em', textAlign: 'center' } }, iconFor(p)),
@@ -12271,7 +12308,6 @@ const StarBorder = ({
 
     const Socials = () => {
       const [index, setIndex] = React.useState(2);
-      const [side, setSide] = React.useState('left');
       const [compact, setCompact] = React.useState(compactQuery.matches);
       React.useEffect(() => {
         const on = (e) => setCompact(e.matches);
@@ -12279,16 +12315,34 @@ const StarBorder = ({
         return () => compactQuery.removeEventListener('change', on);
       }, []);
       const p = PLATFORMS[index];
+      const action = p.url
+        ? h('a', {
+            className: 'sw-open',
+            href: p.url,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            style: { backgroundColor: p.color + '33', borderColor: p.color + '88' }
+          }, 'Open ' + p.name, h('i', { className: 'fas fa-external-link-alt', style: { fontSize: '0.7em' }, 'aria-hidden': 'true' }))
+        : h('button', {
+            type: 'button',
+            className: 'sw-open',
+            style: { backgroundColor: p.color + '33', borderColor: p.color + '88', cursor: 'pointer' },
+            onClick: (e) => {
+              const b = e.currentTarget;
+              const done = () => { b.textContent = 'Copied!'; setTimeout(() => { b.textContent = 'Copy username'; }, 1500); };
+              if (navigator.clipboard) navigator.clipboard.writeText(p.handle).then(done, () => {});
+            }
+          }, 'Copy username');
       return h(
         'div',
-        { className: 'sw-wrap' + (side === 'right' ? ' sw-right' : '') },
+        { className: 'sw-wrap' },
         h(
           'div',
           { className: 'sw-wheel' },
           h(OptionWheel, {
             items: WHEEL_ITEMS,
             defaultSelected: 2,
-            side,
+            side: 'left',
             loop: true,
             fontSize: compact ? 1.6 : 2.3,
             inset: compact ? 20 : 40,
@@ -12303,28 +12357,16 @@ const StarBorder = ({
         h(
           GlareHover,
           { width: '100%', height: 'auto', borderRadius: '16px', glareColor: '#ffffff', glareOpacity: 0.3, className: 'sw-glare', style: { flex: '1 1 46%', minWidth: 0 } },
-        h(
-          'div',
-          { className: 'sw-panel glass-panel', style: { borderColor: p.color + '55' } },
-          h('span', { className: 'sw-icon', style: { color: p.color } }, iconFor(p)),
-          h('h3', { className: 'sw-name' }, p.name),
-          h('p', { className: 'sw-handle' }, p.handle),
           h(
             'div',
-            { className: 'sw-actions' },
-            h('a', {
-              className: 'sw-open',
-              href: p.url,
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              style: { backgroundColor: p.color + '33', borderColor: p.color + '88' }
-            }, 'Open ' + p.name, h('i', { className: 'fas fa-external-link-alt', style: { fontSize: '0.7em' }, 'aria-hidden': 'true' })),
-            h('button', { type: 'button', className: 'sw-flip', onClick: () => setSide(side === 'left' ? 'right' : 'left') },
-              h('i', { className: 'fas fa-arrows-left-right', 'aria-hidden': 'true' }),
-              side === 'left' ? 'Move wheel right' : 'Move wheel left')
-          ),
-          h('p', { className: 'sw-hint' }, 'Click the wheel to scroll it, or drag / use arrow keys')
-        ))
+            { className: 'sw-panel glass-panel', style: { borderColor: p.color + '55' } },
+            h('span', { className: 'sw-icon', style: { color: p.color } }, iconFor(p)),
+            h('h3', { className: 'sw-name' }, p.name),
+            h('p', { className: 'sw-handle' }, p.handle),
+            h('div', { className: 'sw-actions' }, action),
+            h('p', { className: 'sw-hint' }, 'Click the wheel to scroll it, or drag / use arrow keys')
+          )
+        )
       );
     };
 
@@ -12375,7 +12417,7 @@ const StarBorder = ({
   // 8) Hero social icons -> scrolling LogoLoop
   const socialRow = document.querySelector('#hero div.space-x-6');
   if (socialRow) {
-    const HOVER = { GitHub: '#c4a5ff', 'X / Twitter': '#ffffff', TikTok: '#ff007f', SoundCloud: '#fb923c', Roblox: '#f87171', YouTube: '#ef4444', Discord: '#818cf8' };
+    const HOVER = { GitHub: '#c4a5ff', 'X / Twitter': '#ffffff', TikTok: '#ff007f', SoundCloud: '#fb923c', Roblox: '#f87171', YouTube: '#ef4444', Discord: '#818cf8', Steam: '#66c0f4', Xbox: '#52b043' };
     const logos = [...socialRow.querySelectorAll('a')].map((a) => {
       const ico = a.querySelector('i');
       const path = a.querySelector('svg path');
