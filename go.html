@@ -95,8 +95,18 @@
         .copy-btn:hover, .copy-btn:focus-visible { background: var(--c); color: #0a0a16; outline: none; }
 
 
-        /* Social icon shown in place of the Lav1n logo */
-        .logo.social { object-fit: contain; padding: 22px; background: color-mix(in srgb, var(--c) 10%, #0a0a16); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 35%, transparent); }
+        /* Social logo badge, top-right corner of the Lav1n logo */
+        .badge {
+            position: absolute; top: -4px; right: -8px; z-index: 2;
+            width: 46px; height: 46px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            background: #0a0a16;
+            border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+            box-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent), 0 4px 14px rgba(0, 0, 0, .5);
+            animation: pop .35s cubic-bezier(.2, 1.4, .4, 1) both;
+        }
+        .badge img { width: 26px; height: 26px; display: block; }
+        @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .chip { display: inline-flex; align-items: center; gap: 8px; }
         .chip img { width: 16px; height: 16px; display: block; transition: filter .2s ease; }
         .chip:hover img, .chip:focus-visible img { filter: brightness(0); }
@@ -108,6 +118,7 @@
     <main class="wrap">
         <div class="logo-ring">
             <img class="logo" src="https://lavin0503.github.io/Lav1nsWebhooks/Lav1n%20Glossy.jpg" alt="Lav1n logo">
+            <span class="badge hidden" id="badge"><img id="badgeImg" alt=""></span>
             <svg class="spinner" id="spinner" viewBox="0 0 120 120" aria-hidden="true">
                 <circle class="track" cx="60" cy="60" r="56"/>
                 <circle cx="60" cy="60" r="56"/>
@@ -219,12 +230,11 @@
         // ---- Social icons (Simple Icons CDN), tinted with each destination's colour
         function iconUrl(l) { return 'https://cdn.simpleicons.org/' + l.icon + '/' + l.color.replace('#', ''); }
         function showSocialLogo(l) {
-            const img = document.querySelector('.logo');
-            const fallback = img.src;
-            img.onerror = function () { img.onerror = null; img.classList.remove('social'); img.src = fallback; };
+            const badge = $('badge'), img = $('badgeImg');
+            img.onerror = function () { badge.classList.add('hidden'); };
             img.src = iconUrl(l);
             img.alt = l.label + ' logo';
-            img.classList.add('social');
+            badge.classList.remove('hidden');
         }
 
         // ---- Picker (no name / unknown name)
