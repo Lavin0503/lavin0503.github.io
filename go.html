@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lav1n – Redirecting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Short links to Lav1n's socials.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/jpeg" href="https://lavin0503.github.io/Lav1nsWebhooks/Lav1n%20Glossy.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a16;
+            --accent: #c4a5ff;
+            --purple: #b000ff;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --c: #c4a5ff; /* current destination colour, set by JS */
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { color-scheme: dark; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background:
+                radial-gradient(900px 500px at 15% -10%, rgba(176, 0, 255, 0.18), transparent 60%),
+                radial-gradient(800px 500px at 100% 10%, color-mix(in srgb, var(--c) 16%, transparent), transparent 60%),
+                var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+        }
+        ::selection { background: var(--accent); color: #000; }
+        .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+        .hidden { display: none !important; }
+
+        .wrap { width: 100%; max-width: 460px; }
+
+        .logo-ring { position: relative; width: 120px; height: 120px; margin: 0 auto 28px; }
+        .logo {
+            position: absolute; inset: 12px; width: 96px; height: 96px;
+            border-radius: 24px; object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 40px rgba(176, 0, 255, 0.35);
+        }
+        .spinner { position: absolute; inset: 0; width: 120px; height: 120px; animation: spin 1.1s linear infinite; }
+        .spinner circle { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 90 250; transition: stroke .3s ease; }
+        .spinner .track { stroke: rgba(255, 255, 255, 0.07); stroke-dasharray: none; }
+        .spinner.stopped { animation: none; }
+        .spinner.stopped circle:not(.track) { stroke-dasharray: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        h1 { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+        h1 span { color: var(--purple); }
+        .sub { color: var(--muted); font-size: .95rem; line-height: 1.6; margin-bottom: 28px; }
+        .sub b { color: var(--c); font-weight: 700; }
+
+        .bar { height: 6px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.08); margin-bottom: 14px; }
+        .bar > i {
+            display: block; height: 100%; width: 0%; border-radius: inherit;
+            background: linear-gradient(90deg, var(--purple), var(--c));
+            box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent);
+        }
+        .status { color: var(--muted); font-size: .8rem; }
+        .status a, .status button { color: var(--accent); text-decoration: none; }
+        .status a:hover { text-decoration: underline; }
+
+        /* Link picker (no/unknown name) */
+        .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+        .chip {
+            --c: #c4a5ff;
+            padding: 9px 16px; border-radius: 999px; font-size: .85rem; text-decoration: none;
+            color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+        .chip:hover, .chip:focus-visible { background: var(--c); color: #0a0a16; transform: translateY(-2px); outline: none; }
+        .hint { color: var(--muted); font-size: .8rem; margin-top: 22px; }
+        .hint code { color: var(--accent); }
+
+        /* Copy button (for destinations with no link) */
+        .copy-btn {
+            font: inherit; cursor: pointer; margin-top: 4px;
+            padding: 11px 20px; border-radius: 14px; font-size: .9rem;
+            color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+            transition: background .2s ease, color .2s ease;
+        }
+        .copy-btn:hover, .copy-btn:focus-visible { background: var(--c); color: #0a0a16; outline: none; }
+
+        @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <div class="logo-ring">
+            <img class="logo" src="https://lavin0503.github.io/Lav1nsWebhooks/Lav1n%20Glossy.jpg" alt="Lav1n logo">
+            <svg class="spinner" id="spinner" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="track" cx="60" cy="60" r="56"/>
+                <circle cx="60" cy="60" r="56"/>
+            </svg>
+        </div>
+
+        <h1 class="mono"><span>//</span> <span id="title" style="color:inherit">Loading</span></h1>
+        <p class="sub" id="sub">&nbsp;</p>
+
+        <!-- Redirect view -->
+        <div id="redirectView" class="hidden">
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="bar"></i></div>
+            <p class="status mono" id="status"><span id="count">Redirecting in 3s&hellip;</span> <a id="goNow" href="#">go now</a></p>
+        </div>
+
+        <!-- Copy-only view (e.g. Epic Games has no profile link) -->
+        <div id="copyView" class="hidden">
+            <button class="copy-btn mono" id="copyBtn" type="button"></button>
+        </div>
+
+        <!-- Picker view (no / unknown name) -->
+        <div id="pickView" class="hidden">
+            <div class="chips mono" id="chips"></div>
+            <p class="hint mono">Use <code>?name</code> in the URL, e.g. <code>?yt</code></p>
+        </div>
+    </main>
+
+    <script>
+    (function () {
+        const DELAY = 3000;
+
+        // ---------------------------------------------------------------
+        // Add / edit destinations here.
+        //   key     -> the name used in the URL (?yt, ?xbox, ...)
+        //   label   -> shown on the page
+        //   handle  -> shown under the label
+        //   url     -> where to go (omit it for "copy only" destinations)
+        //   copy    -> text to copy when there's no url
+        //   color   -> accent colour for the loading screen
+        //   aliases -> other names that also work (?y, ?youtube, ?tw, ...)
+        //   Any start of a name also works if it's unique (?disc -> Discord).
+        //   If it matches several (?s -> SoundCloud / Steam) you get to pick.
+        // ---------------------------------------------------------------
+        const LINKS = {
+            yt:         { label: 'YouTube',    handle: '@lav1nrules',   url: 'https://youtube.com/@lav1nrules',                              color: '#f87171', aliases: ['y', 'ytb', 'youtube'] },
+            tiktok:     { label: 'TikTok',     handle: '@lav1nrules',   url: 'https://tiktok.com/@lav1nrules',                               color: '#ff007f', aliases: ['t', 'tt', 'tik', 'tok'] },
+            github:     { label: 'GitHub',     handle: 'Lavin0503',     url: 'https://github.com/Lavin0503',                                 color: '#c4a5ff', aliases: ['g', 'gh', 'git'] },
+            x:          { label: 'X (Twitter)',handle: '@Lav1nRules',   url: 'https://x.com/Lav1nRules',                                     color: '#ffffff', aliases: ['tw', 'twt', 'twitter'] },
+            roblox:     { label: 'Roblox',     handle: 'ID: 4546608332',url: 'https://roblox.com/users/4546608332/profile',                  color: '#f87171', aliases: ['r', 'rb', 'rbx', 'rblx'] },
+            soundcloud: { label: 'SoundCloud', handle: 'lav1nrulez',    url: 'https://soundcloud.com/lav1nrulez',                            color: '#fb923c', aliases: ['sc', 'snd', 'cloud'] },
+            discord:    { label: 'Discord',    handle: 'lav1nrules',    url: 'https://discord.com/channels/@me/1411789389163401277',         color: '#818cf8', aliases: ['d', 'dc', 'dis', 'disc'] },
+            steam:      { label: 'Steam',      handle: 'Lav1n',         url: 'https://steamcommunity.com/profiles/76561198684688657',        color: '#38bdf8', aliases: ['st', 'stm'] },
+            xbox:       { label: 'Xbox',       handle: 'Lavin Sai P',   url: 'https://www.xbox.com/en-US/play/user/Lavin%20Sai%20P',         color: '#22c55e', aliases: ['xb', 'xbx'] },
+            epic:       { label: 'Epic Games', handle: 'Lav1nOff1c1al', copy: 'Lav1nOff1c1al',                                              color: '#e5e7eb', aliases: ['e', 'ep', 'eg', 'egs', 'epicgames'] }
+        };
+
+        // Build a lookup of key + aliases -> entry
+        const LOOKUP = {};
+        Object.keys(LINKS).forEach(function (key) {
+            LINKS[key].key = key;
+            LOOKUP[key] = LINKS[key];
+            (LINKS[key].aliases || []).forEach(function (a) { LOOKUP[a] = LINKS[key]; });
+        });
+
+        // Find an entry: exact name/alias first, then a unique prefix match.
+        // Returns { entry } or { matches: [...] } (several) or {} (none).
+        function resolve(name) {
+            if (!name) return {};
+            if (LOOKUP[name]) return { entry: LOOKUP[name] };
+            const seen = [];
+            Object.keys(LOOKUP).forEach(function (k) {
+                if (k.indexOf(name) === 0 && seen.indexOf(LOOKUP[k]) === -1) seen.push(LOOKUP[k]);
+            });
+            if (seen.length === 1) return { entry: seen[0] };
+            if (seen.length > 1) return { matches: seen };
+            return {};
+        }
+
+        // ---- Read the name from the URL: ?yt  |  ?go=yt  |  ?to=yt  |  ?name=yt
+        function getName() {
+            const raw = window.location.search.replace(/^\?/, '');
+            if (!raw) return '';
+            const first = raw.split('&')[0];
+            let name = first;
+            if (first.indexOf('=') !== -1) {
+                const params = new URLSearchParams(window.location.search);
+                name = params.get('go') || params.get('to') || params.get('name') || params.get('l') || '';
+            }
+            try { name = decodeURIComponent(name); } catch (e) {}
+            return name.trim().toLowerCase();
+        }
+
+        const $ = function (id) { return document.getElementById(id); };
+        const title = $('title'), sub = $('sub');
+        const redirectView = $('redirectView'), copyView = $('copyView'), pickView = $('pickView');
+
+        function setColor(c) { document.documentElement.style.setProperty('--c', c); }
+        function show(view) { [redirectView, copyView, pickView].forEach(function (v) { v.classList.add('hidden'); }); view.classList.remove('hidden'); }
+        function setSub(prefix, boldText, handle) {
+            sub.textContent = '';
+            sub.appendChild(document.createTextNode(prefix));
+            const b = document.createElement('b'); b.textContent = boldText; sub.appendChild(b);
+            if (handle) {
+                sub.appendChild(document.createTextNode(' '));
+                const h = document.createElement('span'); h.className = 'mono'; h.textContent = handle; sub.appendChild(h);
+            }
+        }
+
+        // ---- Picker (no name / unknown name)
+        function showPicker(unknownName, matches) {
+            $('spinner').classList.add('stopped');
+            title.textContent = matches ? 'Did you mean?' : unknownName ? 'Not found' : 'Pick a link';
+            if (matches) {
+                sub.textContent = '';
+                sub.appendChild(document.createTextNode('"'));
+                const b = document.createElement('b'); b.textContent = unknownName; sub.appendChild(b);
+                sub.appendChild(document.createTextNode('" matches more than one link:'));
+            } else if (unknownName) {
+                sub.textContent = '';
+                sub.appendChild(document.createTextNode('No link called "'));
+                const b = document.createElement('b'); b.textContent = unknownName; sub.appendChild(b);
+                sub.appendChild(document.createTextNode('". Try one of these:'));
+            } else {
+                sub.textContent = 'Choose where you want to go:';
+            }
+            const chips = $('chips');
+            const list = matches || Object.keys(LINKS).map(function (k) { return LINKS[k]; });
+            list.forEach(function (l) {
+                const key = l.key;
+                const a = document.createElement('a');
+                a.className = 'chip';
+                a.style.setProperty('--c', l.color);
+                a.href = '?' + encodeURIComponent(key);
+                a.textContent = l.label;
+                chips.appendChild(a);
+            });
+            show(pickView);
+        }
+
+        // ---- Copy-only destination
+        function showCopy(l) {
+            $('spinner').classList.add('stopped');
+            setColor(l.color);
+            title.textContent = l.label;
+            setSub('No profile link for ', l.label, '');
+            const btn = $('copyBtn');
+            btn.textContent = 'Copy "' + l.copy + '"';
+            btn.addEventListener('click', function () {
+                const done = function (ok) {
+                    btn.textContent = ok ? 'Copied!' : 'Copy failed';
+                    setTimeout(function () { btn.textContent = 'Copy "' + l.copy + '"'; }, 1800);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(l.copy).then(function () { done(true); }, function () { done(false); });
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = l.copy; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(ta); done(ok);
+                }
+            });
+            show(copyView);
+        }
+
+        // ---- Redirect destination
+        function startRedirect(l) {
+            setColor(l.color);
+            title.textContent = 'Loading';
+            setSub('Taking you to ', l.label, l.handle);
+            $('goNow').href = l.url;
+            show(redirectView);
+
+            const bar = $('bar'), barWrap = $('barWrap'), count = $('count');
+            const start = performance.now();
+            function tick(now) {
+                const t = Math.min(1, (now - start) / DELAY);
+                const secs = Math.max(0, Math.ceil((DELAY - (now - start)) / 1000));
+                bar.style.width = (t * 100).toFixed(1) + '%';
+                barWrap.setAttribute('aria-valuenow', Math.round(t * 100));
+                count.textContent = 'Redirecting in ' + secs + 's\u2026';
+                if (t < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+
+            setTimeout(function () {
+                count.textContent = 'Redirecting\u2026';
+                // replace() keeps this page out of the back-button history
+                window.location.replace(l.url);
+            }, DELAY);
+        }
+
+        // ---- Go
+        const name = getName();
+        const res = resolve(name);
+        if (!name) showPicker('');
+        else if (res.matches) showPicker(name, res.matches);
+        else if (!res.entry) showPicker(name);
+        else if (res.entry.url) startRedirect(res.entry);
+        else showCopy(res.entry);
+    })();
+    </script>
+</body>
+</html>

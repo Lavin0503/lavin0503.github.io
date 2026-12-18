@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lav1n – Socials</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Follow Lav1n across all official channels.">
+    <link rel="icon" type="image/jpeg" href="https://lavin0503.github.io/Lav1nsWebhooks/Lav1n%20Glossy.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a16;
+            --panel: rgba(18, 18, 43, 0.85);
+            --accent: #c4a5ff;
+            --purple: #b000ff;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { color-scheme: dark; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background:
+                radial-gradient(900px 500px at 15% -10%, rgba(176, 0, 255, 0.18), transparent 60%),
+                radial-gradient(800px 500px at 100% 10%, rgba(196, 165, 255, 0.12), transparent 60%),
+                var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 56px 20px 32px;
+        }
+        ::selection { background: var(--accent); color: #000; }
+        .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+        main { width: 100%; max-width: 1000px; text-align: center; flex: 1; }
+
+        .logo {
+            width: 96px; height: 96px; border-radius: 24px; object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 40px rgba(176, 0, 255, 0.35);
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: clamp(1.9rem, 5vw, 2.8rem);
+            font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px;
+        }
+        h1 span { color: var(--purple); }
+        .sub { color: var(--muted); font-size: 1.05rem; max-width: 520px; margin: 0 auto 44px; line-height: 1.6; }
+
+        .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+
+        .card {
+            --c: #c4a5ff;
+            display: flex; align-items: center; gap: 16px; text-align: left;
+            padding: 22px; border-radius: 18px; text-decoration: none; color: inherit;
+            background: var(--panel);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+        a.card:hover, a.card:focus-visible,
+        .card.copy:hover, .card.copy:focus-visible {
+            transform: translateY(-3px);
+            border-color: color-mix(in srgb, var(--c) 60%, transparent);
+            box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--c) 55%, transparent);
+            outline: none;
+        }
+        .icon {
+            width: 56px; height: 56px; flex: none; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+            color: var(--c);
+            background: color-mix(in srgb, var(--c) 12%, transparent);
+            transition: background .2s ease, color .2s ease;
+        }
+        .icon svg { width: 28px; height: 28px; fill: currentColor; }
+        a.card:hover .icon, a.card:focus-visible .icon,
+        .card.copy:hover .icon, .card.copy:focus-visible .icon { background: var(--c); color: #0a0a16; }
+        .name { font-weight: 700; font-size: 1.1rem; transition: color .2s ease; }
+        a.card:hover .name, .card.copy:hover .name, .card.copy:focus-visible .name { color: var(--c); }
+
+        /* Copy card (Epic Games) */
+        .card.copy { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; position: relative; }
+        .card.copy:active { transform: translateY(-1px) scale(.985); }
+        .card.copy .copy-icon {
+            margin-left: auto; color: var(--muted); font-size: 1rem;
+            opacity: .6; transition: opacity .2s ease, color .2s ease, transform .2s ease;
+        }
+        .card.copy:hover .copy-icon, .card.copy:focus-visible .copy-icon { opacity: 1; color: var(--c); transform: scale(1.12); }
+        .card.copy.copied { border-color: #22c55e; box-shadow: 0 10px 30px -12px rgba(34, 197, 94, .55); }
+        .card.copy.copied .copy-icon { color: #22c55e; opacity: 1; }
+
+        .toast {
+            position: fixed; left: 50%; bottom: 32px;
+            transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+            background: rgba(18, 18, 43, .95); color: var(--text);
+            border: 1px solid rgba(34, 197, 94, .5); border-radius: 12px;
+            padding: 12px 18px; font-size: .85rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6);
+            transition: opacity .25s ease, transform .25s ease; z-index: 50;
+        }
+        .toast i { color: #22c55e; margin-right: 8px; }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .handle { color: var(--muted); font-size: .85rem; margin-top: 3px; word-break: break-all; }
+
+        /* Target cursor (ported from main page) */
+        .target-cursor { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; opacity: 0; mix-blend-mode: difference; }
+        .target-cursor__corner { position: absolute; top: 0; left: 0; box-sizing: border-box; border-style: solid; border-color: var(--target-cursor-color, #fff); transform-origin: 0 0; will-change: transform; }
+        .target-cursor__dot { position: absolute; top: 0; left: 0; border-radius: 50%; background: var(--target-cursor-color, #fff); will-change: transform; }
+        .target-cursor__label { position: absolute; top: 0; left: 0; color: var(--target-cursor-color, #fff); font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+    </style>
+</head>
+<body>
+    <main>
+        <img class="logo" src="https://lavin0503.github.io/Lav1nsWebhooks/Lav1n%20Glossy.jpg" alt="Lav1n logo">
+        <h1 class="mono"><span>//</span> Connect With Lav1n</h1>
+        <p class="sub">Follow across all official channels for code releases, videos, updates, and community engagement.</p>
+
+        <div class="grid">
+            <a class="card" style="--c:#f87171" href="https://youtube.com/@lav1nrules" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><i class="fab fa-youtube"></i></div>
+                <div><div class="name">YouTube</div><div class="handle mono">@lav1nrules</div></div>
+            </a>
+            <a class="card" style="--c:#ff007f" href="https://tiktok.com/@lav1nrules" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><i class="fab fa-tiktok"></i></div>
+                <div><div class="name">TikTok</div><div class="handle mono">@lav1nrules</div></div>
+            </a>
+            <a class="card" style="--c:#c4a5ff" href="https://github.com/Lavin0503" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><i class="fab fa-github"></i></div>
+                <div><div class="name">GitHub</div><div class="handle mono">Lavin0503</div></div>
+            </a>
+            <a class="card" style="--c:#ffffff" href="https://x.com/@Lav1nRules" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><i class="fab fa-x-twitter"></i></div>
+                <div><div class="name">X (Twitter)</div><div class="handle mono">@Lav1nRules</div></div>
+            </a>
+            <a class="card" style="--c:#f87171" href="https://roblox.com/users/4546608332/profile" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><svg viewBox="0 0 24 24"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg></div>
+                <div><div class="name">Roblox</div><div class="handle mono">ID: 4546608332</div></div>
+            </a>
+            <a class="card" style="--c:#fb923c" href="https://soundcloud.com/lav1nrulez" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><i class="fab fa-soundcloud"></i></div>
+                <div><div class="name">SoundCloud</div><div class="handle mono">lav1nrulez</div></div>
+            </a>
+            <a class="card" style="--c:#818cf8" href="https://discord.com/channels/@me/1411789389163401277" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><i class="fab fa-discord"></i></div>
+                <div><div class="name">Discord</div><div class="handle mono">lav1nrules</div></div>
+            </a>
+            <a class="card" style="--c:#38bdf8" href="https://steamcommunity.com/profiles/76561198684688657" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><i class="fab fa-steam"></i></div>
+                <div><div class="name">Steam</div><div class="handle mono">Lav1n</div></div>
+            </a>
+            <a class="card" style="--c:#22c55e" href="https://www.xbox.com/en-US/play/user/Lavin%20Sai%20P" target="_blank" rel="noopener noreferrer">
+                <div class="icon"><i class="fab fa-xbox"></i></div>
+                <div><div class="name">Xbox</div><div class="handle mono">Lavin Sai P</div></div>
+            </a>
+            <!-- Epic Games: no link, click to copy username -->
+            <div class="card copy" id="epicCard" style="--c:#e5e7eb" role="button" tabindex="0" data-copy="Lav1nOff1c1al" data-cursor-label="Click to copy" aria-label="Copy Epic Games username Lav1nOff1c1al">
+                <div class="icon"><svg viewBox="0 0 24 24"><path d="M3.537 0C2.165 0 1.66.506 1.66 1.879V18.44a4.262 4.262 0 00.02.433c.031.3.037.59.316.92.027.033.311.245.311.245.153.075.258.13.43.2l8.335 3.491c.433.199.614.276.928.27h.002c.314.006.495-.071.928-.27l8.335-3.492c.172-.07.277-.124.43-.2 0 0 .284-.211.311-.243.28-.33.285-.621.316-.92a4.261 4.261 0 00.02-.434V1.879c0-1.373-.506-1.88-1.878-1.88zm13.366 3.11h.68c1.138 0 1.688.553 1.688 1.696v1.88h-1.374v-1.8c0-.369-.17-.54-.523-.54h-.235c-.367 0-.537.17-.537.539v5.81c0 .369.17.54.537.54h.262c.353 0 .523-.171.523-.54V8.619h1.373v2.143c0 1.144-.562 1.71-1.7 1.71h-.694c-1.138 0-1.7-.566-1.7-1.71V4.82c0-1.144.562-1.709 1.7-1.709zm-12.186.08h3.114v1.274H6.117v2.603h1.648v1.275H6.117v2.774h1.74v1.275h-3.14zm3.816 0h2.198c1.138 0 1.7.564 1.7 1.708v2.445c0 1.144-.562 1.71-1.7 1.71h-.799v3.338h-1.4zm4.53 0h1.4v9.201h-1.4zm-3.13 1.235v3.392h.575c.354 0 .523-.171.523-.54V4.965c0-.368-.17-.54-.523-.54zm-3.74 10.147a1.708 1.708 0 01.591.108 1.745 1.745 0 01.49.299l-.452.546a1.247 1.247 0 00-.308-.195.91.91 0 00-.363-.068.658.658 0 00-.28.06.703.703 0 00-.224.163.783.783 0 00-.151.243.799.799 0 00-.056.299v.008a.852.852 0 00.056.31.7.7 0 00.157.245.736.736 0 00.238.16.774.774 0 00.303.058.79.79 0 00.445-.116v-.339h-.548v-.565H7.37v1.255a2.019 2.019 0 01-.524.307 1.789 1.789 0 01-.683.123 1.642 1.642 0 01-.602-.107 1.46 1.46 0 01-.478-.3 1.371 1.371 0 01-.318-.455 1.438 1.438 0 01-.115-.58v-.008a1.426 1.426 0 01.113-.57 1.449 1.449 0 01.312-.46 1.418 1.418 0 01.474-.309 1.58 1.58 0 01.598-.111 1.708 1.708 0 01.045 0zm11.963.008a2.006 2.006 0 01.612.094 1.61 1.61 0 01.507.277l-.386.546a1.562 1.562 0 00-.39-.205 1.178 1.178 0 00-.388-.07.347.347 0 00-.208.052.154.154 0 00-.07.127v.008a.158.158 0 00.022.084.198.198 0 00.076.066.831.831 0 00.147.06c.062.02.14.04.236.061a3.389 3.389 0 01.43.122 1.292 1.292 0 01.328.17.678.678 0 01.207.24.739.739 0 01.071.337v.008a.865.865 0 01-.081.382.82.82 0 01-.229.285 1.032 1.032 0 01-.353.18 1.606 1.606 0 01-.46.061 2.16 2.16 0 01-.71-.116 1.718 1.718 0 01-.593-.346l.43-.514c.277.223.578.335.9.335a.457.457 0 00.236-.05.157.157 0 00.082-.142v-.008a.15.15 0 00-.02-.077.204.204 0 00-.073-.066.753.753 0 00-.143-.062 2.45 2.45 0 00-.233-.062 5.036 5.036 0 01-.413-.113 1.26 1.26 0 01-.331-.16.72.72 0 01-.222-.243.73.73 0 01-.082-.36v-.008a.863.863 0 01.074-.359.794.794 0 01.214-.283 1.007 1.007 0 01.34-.185 1.423 1.423 0 01.448-.066 2.006 2.006 0 01.025 0zm-9.358.025h.742l1.183 2.81h-.825l-.203-.499H8.623l-.198.498h-.81zm2.197.02h.814l.663 1.08.663-1.08h.814v2.79h-.766v-1.602l-.711 1.091h-.016l-.707-1.083v1.593h-.754zm3.469 0h2.235v.658h-1.473v.422h1.334v.61h-1.334v.442h1.493v.658h-2.255zm-5.3.897l-.315.793h.624zm-1.145 5.19h8.014l-4.09 1.348z"/></svg></div>
+                <div><div class="name">Epic Games</div><div class="handle mono">Lav1nOff1c1al</div></div>
+                <i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast mono" id="toast" role="status" aria-live="polite"><i class="fa-solid fa-check"></i><span></span></div>
+    <script>
+        (function () {
+            const card = document.getElementById('epicCard');
+            const toast = document.getElementById('toast');
+            const icon = card.querySelector('.copy-icon');
+            let timer;
+
+            async function copyText(text) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch (e) {
+                    // Fallback for older browsers / non-secure contexts
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    let ok = false;
+                    try { ok = document.execCommand('copy'); } catch (_) {}
+                    document.body.removeChild(ta);
+                    return ok;
+                }
+            }
+
+            async function handleCopy() {
+                const text = card.dataset.copy;
+                const ok = await copyText(text);
+                toast.querySelector('span').textContent = ok ? 'Copied "' + text + '" to clipboard' : 'Copy failed - select it manually';
+                toast.classList.add('show');
+                if (ok) {
+                    card.classList.add('copied');
+                    icon.className = 'fa-solid fa-check copy-icon';
+                }
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    toast.classList.remove('show');
+                    card.classList.remove('copied');
+                    icon.className = 'fa-regular fa-copy copy-icon';
+                }, 1800);
+            }
+
+            card.addEventListener('click', handleCopy);
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCopy(); }
+            });
+        })();
+    </script>
+
+    <script>
+    // ---------- TargetCursor (vanilla port of the main page's cursor) ----------
+    (function () {
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        if (!finePointer.matches) return;
+
+        const cfg = {
+            targetSelector: 'a, button, input, .card.copy, .cursor-target',
+            cursorColor: '#c4a5ff', cursorColorOnTarget: '#ffffff',
+            spinDuration: 2, hoverDuration: 0.2, parallaxOn: true,
+            size: 36, cornerSize: 12, thickness: 3, padding: 6,
+            matchRadius: true, dotSize: 4, clickEffect: true
+        };
+        const ANGLES = [0, 90, 180, 270];
+        const QUARTER = Math.PI / 2;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const spring = (st, goal, k, c, dt) => {
+            const steps = 2, h = dt / steps;
+            for (let i = 0; i < steps; i++) { st.v += (k * (goal - st.x) - c * st.v) * h; st.x += st.v * h; }
+        };
+
+        const root = document.createElement('div');
+        root.className = 'target-cursor';
+        root.setAttribute('aria-hidden', 'true');
+        const corners = ANGLES.map(() => { const e = document.createElement('span'); e.className = 'target-cursor__corner'; root.appendChild(e); return e; });
+        const dot = document.createElement('span'); dot.className = 'target-cursor__dot'; root.appendChild(dot);
+        const label = document.createElement('span'); label.className = 'target-cursor__label'; root.appendChild(label);
+        document.body.appendChild(root);
+
+        const style = document.createElement('style');
+        document.head.appendChild(style);
+
+        const pointer = { x: 0, y: 0, inside: false, seen: false, pressed: false };
+        const centerX = { x: 0, v: 0 }, centerY = { x: 0, v: 0 };
+        const halfW = { x: 0, v: 0 }, halfH = { x: 0, v: 0 };
+        const radius = { x: 0, v: 0 }, turn = { x: 0, v: 0 };
+        const lock = { x: 0, v: 0 }, press = { x: 0, v: 0 }, presence = { x: 0, v: 0 };
+        let target = null, targetRadius = 0, quarter = 0, spinSpeed = 0;
+        let raf = 0, last = 0, lastLabel = '', lastColor = '';
+
+        const hideCursor = () => {
+            const rule = pointer.inside ? 'html, html * { cursor: none !important; }' : '';
+            if (style.textContent !== rule) style.textContent = rule;
+        };
+
+        const findTarget = (x, y, el) => {
+            const node = el || document.elementFromPoint(x, y);
+            return (node && node.closest && node.closest(cfg.targetSelector)) || null;
+        };
+
+        const lockOn = (next) => {
+            if (next === target) return;
+            target = next;
+            if (target) {
+                quarter = Math.round(turn.x / QUARTER);
+                targetRadius = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0;
+                spinSpeed = 0;
+            }
+        };
+
+        const frame = (now) => {
+            raf = 0;
+            const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+            last = now;
+
+            if (target && !target.isConnected) lockOn(null);
+            const rect = target ? target.getBoundingClientRect() : null;
+            const locked = !!rect && pointer.inside;
+            const snapW = 4.6 / cfg.hoverDuration, snapK = snapW * snapW, snapC = 2 * 0.62 * snapW;
+
+            spring(presence, pointer.inside ? 1 : 0, 260, 32, dt);
+            spring(lock, locked ? 1 : 0, snapK, 2 * snapW, dt);
+            spring(press, pointer.pressed && cfg.clickEffect ? 1 : 0, 900, 40, dt);
+
+            let goalX = pointer.x, goalY = pointer.y;
+            let goalW = cfg.size / 2, goalH = cfg.size / 2;
+            let goalR = Math.min(2, cfg.cornerSize / 4);
+            if (locked) {
+                const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+                const lean = cfg.parallaxOn ? 0.08 : 0;
+                goalX = cx + (pointer.x - cx) * lean;
+                goalY = cy + (pointer.y - cy) * lean;
+                const odd = Math.abs(quarter) % 2 === 1;
+                const w = rect.width / 2 + cfg.padding, h = rect.height / 2 + cfg.padding;
+                goalW = odd ? h : w; goalH = odd ? w : h;
+                goalR = cfg.matchRadius ? Math.min(targetRadius + Math.max(0, cfg.padding), cfg.cornerSize) : 0;
+            }
+
+            if (!pointer.inside && presence.x < 0.01) pointer.seen = false;
+            if (!pointer.seen) {
+                centerX.x = goalX; centerY.x = goalY; halfW.x = goalW; halfH.x = goalH;
+                pointer.seen = pointer.inside;
+            }
+
+            const follow = locked ? snapK : 2200;
+            const followC = locked ? snapC : 2 * Math.sqrt(2200);
+            spring(centerX, goalX, follow, followC, dt);
+            spring(centerY, goalY, follow, followC, dt);
+            spring(halfW, goalW, snapK, snapC, dt);
+            spring(halfH, goalH, snapK, snapC, dt);
+            spring(radius, goalR, snapK, 2 * snapW, dt);
+
+            if (locked) {
+                spring(turn, quarter * QUARTER, snapK, snapC, dt);
+            } else {
+                const speed = cfg.spinDuration > 0 && !reduce ? (Math.PI * 2) / cfg.spinDuration : 0;
+                spinSpeed += (speed - spinSpeed) * (1 - Math.exp(-dt * 3));
+                turn.v = spinSpeed;
+                turn.x += spinSpeed * dt;
+            }
+
+            const squeeze = 1 - press.x * 0.14;
+            const cos = Math.cos(turn.x), sin = Math.sin(turn.x);
+            const w = Math.max(0, halfW.x) * squeeze, h = Math.max(0, halfH.x) * squeeze;
+            const local = [[-w, -h], [w, -h], [w, h], [-w, h]];
+            const r = Math.max(0, Math.min(radius.x, cfg.cornerSize));
+            const deg = (turn.x * 180) / Math.PI;
+            let left = Infinity, top = Infinity;
+            corners.forEach((c, i) => {
+                const [lx, ly] = local[i];
+                const x = centerX.x + lx * cos - ly * sin;
+                const y = centerY.x + lx * sin + ly * cos;
+                left = Math.min(left, x); top = Math.min(top, y);
+                c.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${(ANGLES[i] + deg).toFixed(2)}deg)`;
+                c.style.width = c.style.height = cfg.cornerSize + 'px';
+                c.style.borderWidth = `${cfg.thickness}px 0 0 ${cfg.thickness}px`;
+                c.style.borderTopLeftRadius = r.toFixed(2) + 'px';
+            });
+
+            const dotScale = 1 - press.x * 0.35;
+            dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%) scale(${dotScale.toFixed(3)})`;
+            dot.style.width = dot.style.height = cfg.dotSize + 'px';
+
+            const text = target ? target.getAttribute('data-cursor-label') || '' : '';
+            if (text && text !== lastLabel) label.textContent = text;
+            if (text) lastLabel = text;
+            const shown = text ? Math.max(0, Math.min(1, lock.x)) : 0;
+            label.style.transform = `translate3d(${left.toFixed(2)}px, ${(top - 8).toFixed(2)}px, 0) translateY(-100%) translateY(${((1 - shown) * 4).toFixed(2)}px)`;
+            label.style.opacity = shown.toFixed(3);
+
+            const mix = Math.round(Math.max(0, Math.min(1, lock.x)) * 100);
+            const color = mix ? `color-mix(in oklab, ${cfg.cursorColorOnTarget} ${mix}%, ${cfg.cursorColor})` : cfg.cursorColor;
+            if (color !== lastColor) { root.style.setProperty('--target-cursor-color', color); lastColor = color; }
+            root.style.opacity = Math.max(0, Math.min(1, presence.x)).toFixed(3);
+
+            const resting = !pointer.inside && presence.x < 0.002 && Math.abs(presence.v) < 0.002 && Math.abs(lock.x) < 0.002 && Math.abs(press.x) < 0.002;
+            const spinning = pointer.inside && !locked && spinSpeed > 0.0001;
+            const moving = Math.abs(centerX.v) + Math.abs(centerY.v) + Math.abs(halfW.v) + Math.abs(halfH.v) + Math.abs(turn.v) > 0.01 ||
+                Math.abs(goalX - centerX.x) + Math.abs(goalY - centerY.x) > 0.05 ||
+                Math.abs(lock.v) + Math.abs(press.v) + Math.abs(presence.v) > 0.001;
+            if (!resting && (spinning || moving || locked)) raf = requestAnimationFrame(frame);
+            else last = 0;
+        };
+
+        const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+        window.addEventListener('pointermove', (e) => {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            pointer.x = e.clientX; pointer.y = e.clientY;
+            if (!pointer.inside) { pointer.inside = true; hideCursor(); }
+            lockOn(findTarget(pointer.x, pointer.y, e.target));
+            wake();
+        }, { passive: true });
+        window.addEventListener('pointerdown', (e) => {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            pointer.pressed = true; wake();
+        }, { passive: true });
+        window.addEventListener('pointerup', () => { pointer.pressed = false; wake(); }, { passive: true });
+        window.addEventListener('scroll', () => {
+            if (!pointer.inside) return;
+            lockOn(findTarget(pointer.x, pointer.y)); wake();
+        }, { passive: true, capture: true });
+
+        const onLeave = () => { pointer.inside = false; pointer.pressed = false; lockOn(null); hideCursor(); wake(); };
+        document.documentElement.addEventListener('pointerleave', onLeave);
+        window.addEventListener('blur', onLeave);
+    })();
+    </script>
+</body>
+</html>
