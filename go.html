@@ -94,6 +94,13 @@
         }
         .copy-btn:hover, .copy-btn:focus-visible { background: var(--c); color: #0a0a16; outline: none; }
 
+
+        /* Social icon shown in place of the Lav1n logo */
+        .logo.social { object-fit: contain; padding: 22px; background: color-mix(in srgb, var(--c) 10%, #0a0a16); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 35%, transparent); }
+        .chip { display: inline-flex; align-items: center; gap: 8px; }
+        .chip img { width: 16px; height: 16px; display: block; transition: filter .2s ease; }
+        .chip:hover img, .chip:focus-visible img { filter: brightness(0); }
+
         @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
     </style>
 </head>
@@ -145,16 +152,16 @@
         //   If it matches several (?s -> SoundCloud / Steam) you get to pick.
         // ---------------------------------------------------------------
         const LINKS = {
-            yt:         { label: 'YouTube',    handle: '@lav1nrules',   url: 'https://youtube.com/@lav1nrules',                              color: '#f87171', aliases: ['y', 'ytb', 'youtube'] },
-            tiktok:     { label: 'TikTok',     handle: '@lav1nrules',   url: 'https://tiktok.com/@lav1nrules',                               color: '#ff007f', aliases: ['t', 'tt', 'tik', 'tok'] },
-            github:     { label: 'GitHub',     handle: 'Lavin0503',     url: 'https://github.com/Lavin0503',                                 color: '#c4a5ff', aliases: ['g', 'gh', 'git'] },
-            x:          { label: 'X (Twitter)',handle: '@Lav1nRules',   url: 'https://x.com/Lav1nRules',                                     color: '#ffffff', aliases: ['tw', 'twt', 'twitter'] },
-            roblox:     { label: 'Roblox',     handle: 'ID: 4546608332',url: 'https://roblox.com/users/4546608332/profile',                  color: '#f87171', aliases: ['r', 'rb', 'rbx', 'rblx'] },
-            soundcloud: { label: 'SoundCloud', handle: 'lav1nrulez',    url: 'https://soundcloud.com/lav1nrulez',                            color: '#fb923c', aliases: ['sc', 'snd', 'cloud'] },
-            discord:    { label: 'Discord',    handle: 'lav1nrules',    url: 'https://discord.com/channels/@me/1411789389163401277',         color: '#818cf8', aliases: ['d', 'dc', 'dis', 'disc'] },
-            steam:      { label: 'Steam',      handle: 'Lav1n',         url: 'https://steamcommunity.com/profiles/76561198684688657',        color: '#38bdf8', aliases: ['st', 'stm'] },
-            xbox:       { label: 'Xbox',       handle: 'Lavin Sai P',   url: 'https://www.xbox.com/en-US/play/user/Lavin%20Sai%20P',         color: '#22c55e', aliases: ['xb', 'xbx'] },
-            epic:       { label: 'Epic Games', handle: 'Lav1nOff1c1al', copy: 'Lav1nOff1c1al',                                              color: '#e5e7eb', aliases: ['e', 'ep', 'eg', 'egs', 'epicgames'] }
+            yt:         { icon: 'youtube', label: 'YouTube',    handle: '@lav1nrules',   url: 'https://youtube.com/@lav1nrules',                              color: '#f87171', aliases: ['y', 'ytb', 'youtube'] },
+            tiktok:     { icon: 'tiktok', label: 'TikTok',     handle: '@lav1nrules',   url: 'https://tiktok.com/@lav1nrules',                               color: '#ff007f', aliases: ['t', 'tt', 'tik', 'tok'] },
+            github:     { icon: 'github', label: 'GitHub',     handle: 'Lavin0503',     url: 'https://github.com/Lavin0503',                                 color: '#c4a5ff', aliases: ['g', 'gh', 'git'] },
+            x:          { icon: 'x', label: 'X (Twitter)',handle: '@Lav1nRules',   url: 'https://x.com/Lav1nRules',                                     color: '#ffffff', aliases: ['tw', 'twt', 'twitter'] },
+            roblox:     { icon: 'roblox', label: 'Roblox',     handle: 'ID: 4546608332',url: 'https://roblox.com/users/4546608332/profile',                  color: '#f87171', aliases: ['r', 'rb', 'rbx', 'rblx'] },
+            soundcloud: { icon: 'soundcloud', label: 'SoundCloud', handle: 'lav1nrulez',    url: 'https://soundcloud.com/lav1nrulez',                            color: '#fb923c', aliases: ['sc', 'snd', 'cloud'] },
+            discord:    { icon: 'discord', label: 'Discord',    handle: 'lav1nrules',    url: 'https://discord.com/channels/@me/1411789389163401277',         color: '#818cf8', aliases: ['d', 'dc', 'dis', 'disc'] },
+            steam:      { icon: 'steam', label: 'Steam',      handle: 'Lav1n',         url: 'https://steamcommunity.com/profiles/76561198684688657',        color: '#38bdf8', aliases: ['st', 'stm'] },
+            xbox:       { icon: 'xbox', label: 'Xbox',       handle: 'Lavin Sai P',   url: 'https://www.xbox.com/en-US/play/user/Lavin%20Sai%20P',         color: '#22c55e', aliases: ['xb', 'xbx'] },
+            epic:       { icon: 'epicgames', label: 'Epic Games', handle: 'Lav1nOff1c1al', copy: 'Lav1nOff1c1al',                                              color: '#e5e7eb', aliases: ['e', 'ep', 'eg', 'egs', 'epicgames'] }
         };
 
         // Build a lookup of key + aliases -> entry
@@ -209,6 +216,17 @@
             }
         }
 
+        // ---- Social icons (Simple Icons CDN), tinted with each destination's colour
+        function iconUrl(l) { return 'https://cdn.simpleicons.org/' + l.icon + '/' + l.color.replace('#', ''); }
+        function showSocialLogo(l) {
+            const img = document.querySelector('.logo');
+            const fallback = img.src;
+            img.onerror = function () { img.onerror = null; img.classList.remove('social'); img.src = fallback; };
+            img.src = iconUrl(l);
+            img.alt = l.label + ' logo';
+            img.classList.add('social');
+        }
+
         // ---- Picker (no name / unknown name)
         function showPicker(unknownName, matches) {
             $('spinner').classList.add('stopped');
@@ -234,7 +252,11 @@
                 a.className = 'chip';
                 a.style.setProperty('--c', l.color);
                 a.href = '?' + encodeURIComponent(key);
-                a.textContent = l.label;
+                const ic = document.createElement('img');
+                ic.src = iconUrl(l); ic.alt = ''; ic.setAttribute('aria-hidden', 'true');
+                ic.onerror = function () { ic.remove(); };
+                a.appendChild(ic);
+                a.appendChild(document.createTextNode(l.label));
                 chips.appendChild(a);
             });
             show(pickView);
@@ -244,6 +266,7 @@
         function showCopy(l) {
             $('spinner').classList.add('stopped');
             setColor(l.color);
+            showSocialLogo(l);
             title.textContent = l.label;
             setSub('No profile link for ', l.label, '');
             const btn = $('copyBtn');
@@ -269,6 +292,7 @@
         // ---- Redirect destination
         function startRedirect(l) {
             setColor(l.color);
+            showSocialLogo(l);
             title.textContent = 'Loading';
             setSub('Taking you to ', l.label, l.handle);
             $('goNow').href = l.url;
